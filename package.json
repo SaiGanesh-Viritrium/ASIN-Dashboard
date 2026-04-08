@@ -2,16 +2,21 @@
   "name": "asin-dashboard",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://SaiGanesh-Viritrium.github.io/ASIN-Dashboard",
   "proxy": "http://localhost:3001",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1024.0",
+    "@react-oauth/google": "^0.13.4",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^13.5.0",
     "concurrently": "^9.2.1",
     "cors": "^2.8.6",
+    "csv-parser": "^3.2.0",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
+    "google-auth-library": "^10.6.2",
     "mssql": "^12.2.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -19,11 +24,13 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-  "start": "concurrently \"node server/index.js\" \"react-scripts start\"",
-  "build": "react-scripts build",
-  "test": "react-scripts test",
-  "eject": "react-scripts eject"
-},
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "start": "concurrently \"node server/index.js\" \"react-scripts start\"",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
   "eslintConfig": {
     "extends": [
       "react-app",
@@ -41,5 +48,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }
