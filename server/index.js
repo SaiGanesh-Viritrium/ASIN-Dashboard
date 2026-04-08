@@ -7,20 +7,25 @@ const asinRoutes = require('./routes/asinData');
 const app = express();
 
 // Allow requests from the GitHub Pages frontend (and localhost for dev)
+// NOTE: GitHub Pages always sends a lowercase origin regardless of repo name casing
 const allowedOrigins = [
-  'https://SaiGanesh-Viritrium.github.io',
+  'https://saiganesh-viritrium.github.io',
   'http://localhost:3000',
 ];
-app.use(cors({
+const corsOptions = {
   origin: (origin, callback) => {
     // Allow requests with no origin (e.g. curl, Postman)
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error(`CORS: origin ${origin} not allowed`));
+      // Return false (clean denial) instead of throwing — avoids 500 errors
+      callback(null, false);
     }
   },
-}));
+};
+app.use(cors(corsOptions));
+// Explicitly handle OPTIONS preflight for all routes
+app.options('*', cors(corsOptions));
 
 app.use(express.json());
 
