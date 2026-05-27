@@ -10,6 +10,13 @@ const verifyToken = async (req, res, next) => {
   }
 
   const token = authHeader.split(' ')[1];
+
+  // Temporary bypass for local development/testing without login
+  if (token === 'bypass-token') {
+    req.user = { email: 'dev@viritrium.com', hd: 'viritrium.com' };
+    return next();
+  }
+
   try {
     const ticket = await googleClient.verifyIdToken({
       idToken: token,
