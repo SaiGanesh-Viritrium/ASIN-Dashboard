@@ -15,9 +15,9 @@ export default function useDashboardData(token, onSessionExpired) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [timePeriod, setTimePeriod] = useState('weekly');
+  const [timePeriod, setTimePeriod] = useState('monthly');
   const [channel, setChannel] = useState('total');
-  const [metric, setMetric] = useState('sessions');
+  const [metric, setMetric] = useState('sales');
   const [sortCol, setSortCol] = useState('changePct');
   const [sortDir, setSortDir] = useState('desc');
   const [searchTerm, setSearchTerm] = useState('');

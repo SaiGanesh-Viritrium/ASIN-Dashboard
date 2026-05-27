@@ -59,7 +59,6 @@ def fetch_from_sql() -> pd.DataFrame:
         with pyodbc.connect(conn_str, timeout=30) as conn:
             log.info("Connected. Running query ...")
             query = """
-                DECLARE @months INT = 10;
                 SELECT 
                     a.reportDate, 
                     a.parentAsin, 
@@ -84,7 +83,7 @@ def fetch_from_sql() -> pd.DataFrame:
                     FROM dbo.tblAmzAdProductReportData
                     WHERE itemID IS NOT NULL
                 ) ad ON ad.ASIN = a.childAsin AND ad.rn = 1
-                WHERE a.reportDate >= DATEADD(MONTH, -@months, GETDATE())
+                WHERE a.reportDate >= '2026-03-24'
                 ORDER BY a.reportDate DESC;
             """
             df = pd.read_sql(query, conn)
