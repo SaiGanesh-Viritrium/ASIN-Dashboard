@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/ASIN-Dashboard/static/css/main.ab76480d.css",
-    "main.js": "/ASIN-Dashboard/static/js/main.194db0be.js",
+    "main.js": "/ASIN-Dashboard/static/js/main.cefb6149.js",
     "static/js/453.87a580c3.chunk.js": "/ASIN-Dashboard/static/js/453.87a580c3.chunk.js",
     "index.html": "/ASIN-Dashboard/index.html",
     "main.ab76480d.css.map": "/ASIN-Dashboard/static/css/main.ab76480d.css.map",
-    "main.194db0be.js.map": "/ASIN-Dashboard/static/js/main.194db0be.js.map",
+    "main.cefb6149.js.map": "/ASIN-Dashboard/static/js/main.cefb6149.js.map",
     "453.87a580c3.chunk.js.map": "/ASIN-Dashboard/static/js/453.87a580c3.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.ab76480d.css",
-    "static/js/main.194db0be.js"
+    "static/js/main.cefb6149.js"
   ]
 }
